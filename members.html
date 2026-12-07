@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-BI1gMB+t5KiQOXQK+w/3mjGQffGQbspeNmUC/c3ZL4o=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' 'sha256-qa3ynjgFNN+4/hhi/te+m0xNkRKam8a4LTu5ilk6gF0=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <meta name="description" content="Members of the Game Keepers registry: full pedigrees, breeding analysis, stud book, store front and your own dogs.">
@@ -307,6 +307,8 @@ body.noscroll{overflow:hidden}
 .fhead,.fside{display:grid;gap:10px;align-content:start;min-width:0}
 .fzoom{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
 .fzoom input{flex:1;accent-color:var(--accent);height:44px;min-width:0}
+.fzoom .fzb{width:44px;height:44px;padding:0;flex:none;font-size:20px;line-height:1;border-radius:8px}
+.fzbadge{position:absolute;top:10px;right:10px;background:rgba(11,11,13,.85);border:1px solid rgba(242,239,232,.25);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;color:#F2EFE8;pointer-events:none}
 .fsegs{display:grid;gap:8px}
 .fseg{display:flex;background:var(--well);border-radius:10px;padding:3px}
 .fseg button{flex:1;min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:500 13px var(--body);cursor:pointer;padding:0 6px}
@@ -1852,10 +1854,10 @@ function openFramer(d, {blob = null, url, focus = null, find = true}){
   const el = document.createElement("div"); el.id = "framer"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", blob ? "Frame the new photo" : "Adjust the photo");
   el.innerHTML = `<div class="fbox crop">
     <div class="fhead"><h3>${blob ? "Frame the new photo" : "Adjust the photo"}</h3>
-    <p class="hint">Drag to move the photo; pinch, scroll or use the slider to zoom. Tap the dog to mark it for the small pictures in lists.</p></div>
-    <div class="fstage" id="fStage" tabindex="0" aria-label="Photo. Arrow keys move it, plus and minus zoom, R turns it, Shift and arrows move the dog marker."><canvas id="fCan"></canvas></div>
+    <p class="hint">Drag to move the photo; pinch, double-tap, scroll or use the slider to zoom. Tap the dog to mark it for the small pictures in lists.</p></div>
+    <div class="fstage" id="fStage" tabindex="0" aria-label="Photo. Arrow keys move it, plus and minus zoom, R turns it, Shift and arrows move the dog marker."><canvas id="fCan"></canvas><div class="fzbadge" id="fZb" aria-hidden="true" hidden></div></div>
     <div class="fside">
-      <label class="fzoom">Zoom <input type="range" id="fZoom" min="${FR.min}" max="${FR.max}" step="0.01" value="1"></label>
+      <div class="fzoom"><span>Zoom</span><button class="btn fzb" type="button" id="fZout" aria-label="Zoom out">\u2212</button><input type="range" id="fZoom" aria-label="Zoom" min="${FR.min}" max="${FR.max}" step="0.01" value="1"><button class="btn fzb" type="button" id="fZin" aria-label="Zoom in">+</button></div>
       <div class="fsegs">
         <div class="fseg" role="group" aria-label="Fit"><button type="button" id="fFill">Fill</button><button type="button" id="fWhole">Show the whole dog</button></div>
         <div class="fseg" role="group" aria-label="Shape"><button type="button" id="f43">4:3</button><button type="button" id="fFree">Free</button></div>
@@ -1877,7 +1879,7 @@ function openFramer(d, {blob = null, url, focus = null, find = true}){
     f.img = img; f.A = img.naturalWidth / img.naturalHeight;
     if (f.fresh){ f.A = 4 / 3; centreOn(f.pt); }
     f.init = cropState(); syncCtl(); drawFramer();
-    if (!f.canCut){ for (const id of ["fZoom", "fFill", "fWhole", "f43", "fFree", "fRot", "fReset"]) $("#" + id).disabled = true;
+    if (!f.canCut){ for (const id of ["fZoom", "fZout", "fZin", "fFill", "fWhole", "f43", "fFree", "fRot", "fReset"]) $("#" + id).disabled = true;
       $("#fMsg2").textContent = "This stored photo can only be reframed here. To crop it, upload it again."; }
     if (find) runFinder();
   })();
@@ -1905,7 +1907,7 @@ function geo(){
   let BW = SW - 2 * m, BH = BW / A; if (BH > SH - 2 * m){ BH = SH - 2 * m; BW = BH * A; }
   const odd = f.rot % 2, rw = odd ? im.naturalHeight : im.naturalWidth, rh = odd ? im.naturalWidth : im.naturalHeight;
   const base = f.mode === "fill" ? Math.max(BW / rw, BH / rh) : Math.min(BW / rw, BH / rh), s = base * f.z;
-  return {SW, SH, BW, BH, A, rw, rh, s, cx: SW / 2, cy: SH / 2};
+  return {SW, SH, BW, BH, A, rw, rh, s, z0: f.z, cx: SW / 2, cy: SH / 2};
 }
 function clampUV(g = geo()){
   const f = framer; if (!g) return;
@@ -1958,8 +1960,16 @@ function syncCtl(){
   const f = framer; if (!f) return; const set = (id, on) => { const b = $("#" + id); if (b){ b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); } };
   set("fFill", f.mode === "fill"); set("fWhole", f.mode === "whole"); set("f43", f.shape === "43"); set("fFree", f.shape === "free");
   const z = $("#fZoom"); if (z && +z.value !== f.z) z.value = f.z;
+  const zb = $("#fZb"); if (zb){ zb.hidden = f.z < 1.05; zb.textContent = f.z.toFixed(1) + "\u00d7"; }
+  if (f.canCut){ const zo = $("#fZout"), zi = $("#fZin"); if (zo) zo.disabled = f.z <= FR.min + .001; if (zi) zi.disabled = f.z >= FR.max - .001; }
 }
 function setZoom(z, g = geo()){ framer.z = Math.max(FR.min, Math.min(FR.max, z)); clampUV(); drawFramer(); }
+// zoom to z keeping the photo point under stage point (px,py) where it is: pinch, double-tap and the scroll wheel zoom toward the fingers or pointer
+function zoomAt(z, px, py, g = geo()){
+  const f = framer; if (!g) return; const x = f.u + (px - g.cx) / (g.rw * g.s), y = f.v + (py - g.cy) / (g.rh * g.s);
+  f.z = Math.max(FR.min, Math.min(FR.max, z)); const s = g.s / g.z0 * f.z;
+  f.u = x - (px - g.cx) / (g.rw * s); f.v = y - (py - g.cy) / (g.rh * s); clampUV(); drawFramer();
+}
 async function runFinder(){
   if (!framer || framer.busy) return; const f = framer, m = () => $("#fMsg2");
   f.busy = true; if ($("#fFind")) $("#fFind").disabled = true;
@@ -1987,14 +1997,21 @@ document.addEventListener("pointerdown", e => {
   if (!framer || !e.target.closest?.("#fStage") || !framer.img) return; e.preventDefault();
   const f = framer, g = geo(), [px, py] = stagePt(e); e.target.setPointerCapture?.(e.pointerId);
   f.ptr.set(e.pointerId, [px, py]);
-  if (f.ptr.size === 2){ const [a, b] = [...f.ptr.values()]; f.pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: f.z}; f.drag = null; return; }
+  if (f.ptr.size === 2){ const [a, b] = [...f.ptr.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    f.pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: f.z, x: f.u + (mx - g.cx) / (g.rw * g.s), y: f.v + (my - g.cy) / (g.rh * g.s), base: g.s / f.z};
+    f.drag = null; f.lastTap = null; return; }
+  if (f.ptr.size > 2) return;
   const [rx, ry] = ringAt(g), x1 = g.cx + g.BW / 2, y1 = g.cy + g.BH / 2;
   const kind = Math.hypot(px - rx, py - ry) <= 26 ? "ring" : f.shape === "free" && f.canCut && Math.hypot(px - x1, py - y1) <= 24 ? "corner" : "pan";
   f.drag = {kind, x: px, y: py, sx: px, sy: py, moved: false};
 });
 document.addEventListener("pointermove", e => {
   const f = framer; if (!f || !f.ptr.has(e.pointerId)) return; const [px, py] = stagePt(e); f.ptr.set(e.pointerId, [px, py]);
-  if (f.pinch && f.ptr.size === 2){ const [a, b] = [...f.ptr.values()]; if (f.canCut) setZoom(f.pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / f.pinch.d); return; }
+  if (f.pinch && f.ptr.size === 2){ const [a, b] = [...f.ptr.values()], P = f.pinch; if (!f.canCut) return;
+    const g = geo(), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    f.z = Math.max(FR.min, Math.min(FR.max, P.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / P.d)); const s = P.base * f.z;
+    f.u = P.x - (mx - g.cx) / (g.rw * s); f.v = P.y - (my - g.cy) / (g.rh * s); clampUV(); drawFramer(); return; }
+  if (f.ptr.size > 1) return;
   const d = f.drag; if (!d) return; if (Math.hypot(px - d.sx, py - d.sy) > 6) d.moved = true;
   const g = geo();
   if (d.kind === "ring") setRing(px, py);
@@ -2004,11 +2021,15 @@ document.addEventListener("pointermove", e => {
 });
 const endPtr = e => {
   const f = framer; if (!f || !f.ptr.has(e.pointerId)) return; f.ptr.delete(e.pointerId);
-  if (f.pinch){ if (f.ptr.size < 2) f.pinch = null; f.drag = null; return; }
-  const d = f.drag; f.drag = null; if (d && e.type === "pointerup" && !d.moved && d.kind !== "corner") setRing(d.sx, d.sy);   // a tap marks the dog
+  if (f.pinch){ if (f.ptr.size < 2){ f.pinch = null; const q = [...f.ptr.values()][0]; f.drag = q ? {kind: "pan", x: q[0], y: q[1], sx: q[0], sy: q[1], moved: true} : null; } return; }
+  const d = f.drag; f.drag = null; if (!d || e.type !== "pointerup" || d.moved || d.kind === "corner") return;
+  const t = f.lastTap, now = performance.now();
+  if (t && now - t.t < 350 && Math.hypot(d.sx - t.x, d.sy - t.y) < 30 && f.canCut){   // double-tap: zoom in on the spot, or back out
+    f.lastTap = null; f.pt = t.pt; zoomAt(f.z < 1.5 ? 2.5 : 1, d.sx, d.sy); return; }
+  f.lastTap = {t: now, x: d.sx, y: d.sy, pt: f.pt}; setRing(d.sx, d.sy);   // a tap marks the dog
 };
 document.addEventListener("pointerup", endPtr); document.addEventListener("pointercancel", endPtr);
-document.addEventListener("wheel", e => { if (!framer?.canCut || !e.target.closest?.("#fStage")) return; e.preventDefault(); setZoom(framer.z * Math.exp(-e.deltaY * .0015)); }, {passive: false});
+document.addEventListener("wheel", e => { if (!framer?.canCut || !e.target.closest?.("#fStage")) return; e.preventDefault(); zoomAt(framer.z * Math.exp(-e.deltaY * .0015), ...stagePt(e)); }, {passive: false});
 document.addEventListener("input", e => { if (framer && e.target.id === "fZoom") setZoom(+e.target.value); });
 document.addEventListener("keydown", e => {
   const f = framer; if (!f) return;
@@ -2033,6 +2054,7 @@ document.addEventListener("click", e => {
   else if (id === "fFill" || id === "fWhole"){ f.mode = id === "fFill" ? "fill" : "whole"; f.z = 1; if (f.mode === "whole"){ f.u = f.v = .5; } else centreOn(f.pt); drawFramer(); }
   else if (id === "f43" || id === "fFree"){ const was = f.shape; f.shape = id === "f43" ? "43" : "free"; if (was === "43" && f.shape === "free") f.A = 4 / 3; clampUV(); drawFramer(); }
   else if (id === "fRot") turnPhoto();
+  else if (id === "fZout" || id === "fZin") setZoom(id === "fZin" ? f.z * 1.25 : f.z / 1.25);
   else if (id === "fReset"){ Object.assign(f, f.init); drawFramer(); }
 });
 if (location.protocol === "file:") window.__crop = {get f(){ return framer; }, geo, cutCanvas, outFocus, ringAt};   // local test runs only
