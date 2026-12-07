@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-BI1gMB+t5KiQOXQK+w/3mjGQffGQbspeNmUC/c3ZL4o=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-BI1gMB+t5KiQOXQK+w/3mjGQffGQbspeNmUC/c3ZL4o=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <meta name="description" content="Members of the Game Keepers registry: full pedigrees, breeding analysis, stud book, store front and your own dogs.">
@@ -3672,5 +3672,20 @@ refresh();
 })();
 </script>
 <!-- combo:end -->
+<!-- nozoom:start -->
+<script>
+/* Phones zoom in when a text box with letters under 16px is tapped (iPhone), and the page stays zoomed after signing in.
+   On touch screens, every text box, list box and text area gets at least 16px letters, so that zoom never starts. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+  const SEL = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea";
+  const fix = el => { if (parseFloat(getComputedStyle(el).fontSize) < 16) el.style.fontSize = "16px"; };
+  const scan = root => { if (root.matches && root.matches(SEL)) fix(root); if (root.querySelectorAll) root.querySelectorAll(SEL).forEach(fix); };
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); })))
+    .observe(document.documentElement, {childList: true, subtree: true});
+})();
+</script>
+<!-- nozoom:end -->
 </body>
 </html>
