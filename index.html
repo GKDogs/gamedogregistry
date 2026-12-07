@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-ioTkUsM9jTD7Cy02K/YvhedLx+KVb6XLfQwzjta3LOc=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-ioTkUsM9jTD7Cy02K/YvhedLx+KVb6XLfQwzjta3LOc=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The bloodlines, on record: 16,751 American Pit Bull Terrier pedigrees with COI. Free pairing desk: pick a sire and a dam to see the litter's pedigree and COI.">
 <meta property="og:type" content="website">
@@ -640,6 +640,21 @@ render(); updOpen();
 })();
 </script>
 <!-- combo:end -->
+<!-- nozoom:start -->
+<script>
+/* Phones zoom in when a text box with letters under 16px is tapped (iPhone), and the page stays zoomed after signing in.
+   On touch screens, every text box, list box and text area gets at least 16px letters, so that zoom never starts. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+  const SEL = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea";
+  const fix = el => { if (parseFloat(getComputedStyle(el).fontSize) < 16) el.style.fontSize = "16px"; };
+  const scan = root => { if (root.matches && root.matches(SEL)) fix(root); if (root.querySelectorAll) root.querySelectorAll(SEL).forEach(fix); };
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); })))
+    .observe(document.documentElement, {childList: true, subtree: true});
+})();
+</script>
+<!-- nozoom:end -->
 </body>
 </html>
 <!-- REPO: GKDogs/gamedogregistry | Public pedigree site (Game Keepers Dog Pedigrees) | live at https://gkdogs.github.io/gamedogregistry/ | upload this file to that repo as index.html | records as of Nov 17 2026 -->
