@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-rApnrCUfAAN8Wr+jsCkxx+wms4UVOmOCJfpuI1+K8Rk=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-CF1lsTJSyPdZJjgqwPZldqvhrJj3rfuyLvVl6n72Ht0=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The bloodlines, on record: 16,763 American Pit Bull Terrier pedigrees with COI. Free pairing desk: pick a sire and a dam to see the litter's pedigree and COI.">
 <meta property="og:type" content="website">
@@ -196,6 +196,43 @@ footer .lnk{color:var(--link)}
 .hdd .hi[aria-selected="true"],.hdd .hi:hover{background:var(--well)}
 .hdd .none{padding:12px 14px;color:var(--ink2);font-size:14px}
 @media (max-width:700px){.top-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center}.top-bar .hsearch{grid-column:1 / -1;grid-row:2;margin-left:0}.top-bar .brand{min-width:0}}
+
+/* ===== Shared-link dog view (Dec 13 2026): a dog's link opens on the dog, with the pairing desk one tap away ===== */
+.dogview .ttl,.dogview .pick{display:none}
+.dog-hero{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;display:grid;gap:18px}
+.dh-eb{font:600 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.dh-eb .gdrn{color:var(--ink2);font-variant-numeric:tabular-nums}
+.dh-name{font:700 clamp(34px,6vw,56px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:6px 0 0;text-wrap:balance}
+.dh-aka{margin:6px 0 0;color:var(--ink2);font-size:14px}
+.dh-par{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dh-par .pp{display:grid;gap:2px;background:var(--well);border:1px solid var(--line2);border-radius:12px;padding:9px 14px;min-width:0;flex:0 1 auto}
+.dh-par .pp span{font:600 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.dh-par .pp b{font:700 19px/1.1 var(--display);overflow-wrap:anywhere}
+.dh-par .pp b .lnk{color:var(--ink)}
+.dh-par .pp b .lnk:hover{color:var(--link)}
+.dh-par .xx{font:700 22px var(--display);color:var(--accent)}
+.dh-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font:600 12px var(--body);padding:4px 10px;border-radius:999px;background:var(--well);border:1px solid var(--line2);color:var(--ink3)}
+.tag.ok{color:#A8D8A2;border-color:#2F4A2D;background:#18221A}
+.tag.warn{color:#E9C27A;border-color:#4A3A1E;background:#2A2216}
+.dh-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;border-top:1px solid var(--rule);padding-top:16px}
+.dh-stats div{display:grid;gap:4px;min-width:0}
+.dh-stats b{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.dh-stats b.hl{color:var(--accent)}
+.dh-stats span{font-size:13px;color:var(--ink2)}
+.desk-cta{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:var(--accent);color:var(--onAccent);text-decoration:none;cursor:pointer}
+.desk-cta .dc-ic{width:46px;height:46px;border-radius:999px;background:#111114;color:var(--accent);display:grid;place-items:center;font:700 28px var(--display);flex:none}
+.desk-cta .dc-tx{flex:1;display:grid;gap:3px;min-width:0}
+.desk-cta b{font:700 23px/1.05 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.desk-cta small{font-size:14.5px;line-height:1.4}
+.desk-cta .dc-go{font:700 16px var(--display);letter-spacing:.06em;text-transform:uppercase;background:#111114;color:var(--ink);border-radius:10px;padding:12px 18px;white-space:nowrap}
+.desk-cta:hover .dc-go,.desk-cta:focus-visible .dc-go{background:#000}
+.desk-cta.alt{background:var(--paper);border:1px solid var(--accent);color:var(--ink)}
+.desk-cta.alt .dc-ic{background:var(--accent);color:var(--onAccent)}
+.desk-cta.alt small{color:var(--ink2)}
+.desk-cta.alt .dc-go{background:var(--accent);color:var(--onAccent)}
+@media (max-width:600px){.dog-hero{padding:18px}.dh-par{display:grid;grid-template-columns:minmax(0,1fr)}.dh-par .xx{display:none}.dh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-stats b{font-size:30px}
+  .desk-cta{flex-wrap:wrap;gap:12px}.desk-cta .dc-ic{width:40px;height:40px;font-size:24px}.desk-cta .dc-tx{flex:1 1 calc(100% - 56px)}.desk-cta .dc-go{flex:1 1 100%;text-align:center}}
 </style>
 
 <!-- goatcounter:start -->
@@ -312,12 +349,20 @@ function pedigree(root){
     <p class="hint">${reps.length ? "Repeated in four generations: " + reps.map(([a, n]) => `${esc(nm(a))} ×${n}`).join(", ") + ". Shaded names repeat." : "No dog repeats within four generations."} Tap a dog to see its own pedigree.</p>`;
 }
 function render(){
-  reset();
+  reset(); document.body.classList.remove("dogview"); document.title = "Game Keepers Dog Pedigrees";
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch {}   // a malformed link (stray %) opens the default view
   if (/^gdr-?\d{1,6}$/i.test(h) && byGdr(gdrQ(h))) h = byGdr(gdrQ(h));                 // #GDR-000123 opens that dog
   const out = $("#out");
   if (h.includes("~")){
     const [s, d] = h.split("~");
+    if ((s && !d && dogs.has(s)) || (!s && d && dogs.has(d))){
+      const one = s || d, isS = !!s;
+      $("#pSire").value = isS ? nm(one) : ""; $("#pDam").value = isS ? "" : nm(one); updOpen();
+      $("#title").textContent = "Free pairing desk";
+      out.innerHTML = `<p class="hint" role="status">${esc(nm(one))} is in the ${isS ? "sire" : "dam"} box. Pick a ${isS ? "female" : "male"} to see the litter's pedigree and COI, or <a class="lnk" data-id="${esc(one)}">go back to ${esc(nm(one))}'s record</a>.</p>` + homeHTML();
+      setTimeout(() => $(isS ? "#pDam" : "#pSire").focus({preventScroll: true}), 0);
+      return;
+    }
     if (!dogs.has(s) || !dogs.has(d)){ out.innerHTML = `<p class="hint">That pairing isn't in these records. Pick a sire and a dam above.</p>` + homeHTML(); $("#title").textContent = "Free pairing desk"; return; }
     $("#pSire").value = nm(s); $("#pDam").value = nm(d); updOpen();
     $("#title").innerHTML = `${esc(nm(s))} <em>× ${esc(nm(d))}</em>`;
@@ -329,29 +374,43 @@ function render(){
       </div>`;
     dogs.delete("__pup__"); reset();
   } else if (dogs.has(h)){
-    const d = dogs.get(h);
-    $("#title").innerHTML = `${esc(d.regName.replace(/"/g, ""))}${d.reg ? ` <em>${esc(d.reg)}</em>` : ""}`;
+    const d = dogs.get(h), full_nm = d.regName.replace(/"/g, "");
+    document.body.classList.add("dogview"); document.title = full_nm + " · Game Keepers Dog Pedigrees";
+    $("#title").textContent = full_nm;
     const lk = id => id && dogs.has(id) ? `<a class="lnk" data-id="${esc(id)}">${esc(dogs.get(id).regName.replace(/"/g, ""))}</a>${dogs.get(id).plat ? " †" : ""}` : "Not on record";
+    const anc4 = (x, g = 1) => { if (g > 4) return 0; let n = 0; for (const p of par(x)) if (p && dogs.has(p)) n += 1 + anc4(p, g + 1); return n; };
     const all = [...dogs.values()].filter(x => x.id !== h).sort((a, b) => a.name.localeCompare(b.name));
     const full = [], hs = [], hd = [];
     for (const x of all){ const ss = d.sire && x.sire === d.sire, sd = d.dam && x.dam === d.dam; if (ss && sd) full.push(x); else if (ss) hs.push(x); else if (sd) hd.push(x); }
     const kids = all.filter(x => x.sire === h || x.dam === h);
     const list = (arr, empty) => arr.length ? `<div class="names">${arr.map(x => `<a class="lnk" data-id="${esc(x.id)}">${esc(x.name)}</a>${x.sex ? `<span class="sx">${x.sex}</span>` : ""}`).join("")}</div>` : `<p class="hint">${empty}</p>`;
     const grp = (t, arr, empty) => `<div class="grp"><h3>${t} <i>${arr.length}</i></h3>${list(arr, empty)}</div>`;
-    const ph = PHOTOS[h];
-    out.innerHTML = `<div class="rec${ph ? "" : " nophoto"}" ${ph ? "" : 'style="grid-template-columns:minmax(0,1fr)"'}>
-        ${ph ? `<img src="${ph}"${pfp(h)} alt="${esc(d.regName.replace(/"/g, ""))}">` : ""}
-        <div style="display:grid;gap:14px;min-width:0">
-          <div class="kv"><div><span>Sire</span><b>${lk(d.sire)}</b></div><div><span>Dam</span><b>${lk(d.dam)}</b></div><div><span>Short name</span><b>${esc(d.name)}</b></div><div><span>Sex</span><b>${d.sex === "M" ? "Male" : d.sex === "F" ? "Female" : "Not recorded"}</b></div><div><span>Own COI</span><b class="hl">${d.sire || d.dam ? pct(F(h)) : "–"}</b></div>${d.gdr ? `<div><span>Registry no.</span><b class="gdrn">${gdrTxt(d.gdr)}</b></div>` : ""}</div>
-          ${d.mem && d.plat ? `<p class="hint">Added by a member. Not yet checked against a registry pedigree.</p>` : ""}
+    const sex = d.sex === "M" ? "Male" : d.sex === "F" ? "Female" : "";
+    const mate = d.sex === "F" ? "male" : d.sex === "M" ? "female" : "dog", deskHref = d.sex === "F" ? "~" + h : h + "~";
+    const cta = (alt) => `<a class="desk-cta${alt ? " alt" : ""}" href="#${esc(deskHref)}"><span class="dc-ic" aria-hidden="true">×</span><span class="dc-tx"><b>${alt ? `Plan a litter with ${esc(d.name)}` : "Try the free pairing desk"}</b><small>Pair ${esc(d.name)} with any ${mate} on record to see the litter's four-generation pedigree and COI. Free, no account needed.</small></span><span class="dc-go">Open the desk →</span></a>`;
+    out.innerHTML = `<section class="dog-hero">
+        <div>
+          <div class="dh-eb">Dog record${sex ? " · " + sex : ""}${d.gdr ? ` · <span class="gdrn">${gdrTxt(d.gdr)}</span>` : ""}</div>
+          <h1 class="dh-name">${esc(full_nm)}${d.plat ? " †" : ""}</h1>
+          ${!fold(full_nm).includes(fold(d.name)) ? `<p class="dh-aka">Also known as ${esc(d.name)}</p>` : ""}
+          <div class="dh-par"><div class="pp"><span>Sire</span><b>${lk(d.sire)}</b></div><span class="xx" aria-hidden="true">×</span><div class="pp"><span>Dam</span><b>${lk(d.dam)}</b></div></div>
+          <div class="dh-tags">${d.plat ? `<span class="tag warn">† Parentage not yet confirmed</span>` : `<span class="tag ok">✓ Pedigree-confirmed</span>`}${d.mem ? `<span class="tag">Added by a member</span>` : ""}</div>
         </div>
-      </div>
+        <div class="dh-stats">
+          <div><b class="hl">${d.sire || d.dam ? pct(F(h)) : "–"}</b><span>Own COI</span></div>
+          <div><b>${anc4(h)}<small style="font-size:.55em;color:var(--ink2)"> of 30</small></b><span>ancestors on record</span></div>
+          <div><b>${kids.length}</b><span>offspring on record</span></div>
+          <div><b>${full.length + hs.length + hd.length}</b><span>siblings on record</span></div>
+        </div>
+      </section>
+      ${cta(false)}
       <section class="blk"><h2>Pedigree</h2>${pedigree(h)}</section>
       <section class="blk"><h2>Siblings on record</h2>${!d.sire && !d.dam ? '<p class="hint">No parents on record.</p>' :
         grp("Full siblings", full, d.sire && d.dam ? "None recorded." : "Needs both parents on record.") +
         grp(`Half siblings through the sire${d.sire ? ", " + esc(nm(d.sire)) : ""}`, hs, d.sire ? "None recorded." : "Sire not on record.") +
         grp(`Half siblings through the dam${d.dam ? ", " + esc(nm(d.dam)) : ""}`, hd, d.dam ? "None recorded." : "Dam not on record.")}</section>
-      <section class="blk"><h2>Offspring on record</h2>${list(kids, "None recorded.")}</section>`;
+      <section class="blk"><h2>Offspring on record</h2>${list(kids, "None recorded.")}</section>
+      ${cta(true)}`;
   } else if (/^-?[a-z0-9]+(-[a-z0-9]+)*$/.test(h) && h.length > 2){
     // a link to a dog this copy doesn't have: wait for the live member-added dogs, then say plainly if it still isn't here
     $("#title").textContent = LIVE.state === "wait" ? "Looking up that dog…" : "Free pairing desk";
