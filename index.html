@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-CF1lsTJSyPdZJjgqwPZldqvhrJj3rfuyLvVl6n72Ht0=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-RGc6389VVkok2Z+peFBxmo60P4+GpeMRHXrjvLpEsnU=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-vkJlmvlD+SO9EhTMGMynpJHPARXrMz72Pb9EMBSp1ZM=' 'sha256-ySKIXPG6CdU1e8iLNHtqO/0nkvJjkfXT+/7TIPZMmf8=' https://gc.zgo.at/count.v5.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://gamekeepers.goatcounter.com; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://gamekeepers.goatcounter.com"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The bloodlines, on record: 16,763 American Pit Bull Terrier pedigrees with COI. Free pairing desk: pick a sire and a dam to see the litter's pedigree and COI.">
 <meta property="og:type" content="website">
@@ -233,7 +233,12 @@ footer .lnk{color:var(--link)}
 .desk-cta.alt .dc-go{background:var(--accent);color:var(--onAccent)}
 @media (max-width:600px){.dog-hero{padding:18px}.dh-par{display:grid;grid-template-columns:minmax(0,1fr)}.dh-par .xx{display:none}.dh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dh-stats b{font-size:30px}
   .desk-cta{flex-wrap:wrap;gap:12px}.desk-cta .dc-ic{width:40px;height:40px;font-size:24px}.desk-cta .dc-tx{flex:1 1 calc(100% - 56px)}.desk-cta .dc-go{flex:1 1 100%;text-align:center}}
+/* A dog's link: hide the empty desk from the first paint, before the dog list has finished loading (Dec 13 2026) */
+html.dogwait .ttl,html.dogwait .pick{display:none}
+html.dogwait #out:empty::before{content:"Loading this dog's record…";display:block;color:var(--ink2);font-size:14px;padding:28px 4px}
+html.dogwait footer{visibility:hidden}
 </style>
+<script>(function(){try{var h=decodeURIComponent(location.hash.slice(1));if(h&&h.indexOf("~")<0&&/^(-?[a-z0-9]+(-[a-z0-9]+)*|gdr-?\d{1,6})$/i.test(h))document.documentElement.classList.add("dogwait")}catch(e){}})();</script>
 
 <!-- goatcounter:start -->
 <script>
@@ -349,7 +354,7 @@ function pedigree(root){
     <p class="hint">${reps.length ? "Repeated in four generations: " + reps.map(([a, n]) => `${esc(nm(a))} ×${n}`).join(", ") + ". Shaded names repeat." : "No dog repeats within four generations."} Tap a dog to see its own pedigree.</p>`;
 }
 function render(){
-  reset(); document.body.classList.remove("dogview"); document.title = "Game Keepers Dog Pedigrees";
+  reset(); document.documentElement.classList.remove("dogwait"); document.body.classList.remove("dogview"); document.title = "Game Keepers Dog Pedigrees";
   let h = ""; try { h = decodeURIComponent((location.hash || "").slice(1)); } catch {}   // a malformed link (stray %) opens the default view
   if (/^gdr-?\d{1,6}$/i.test(h) && byGdr(gdrQ(h))) h = byGdr(gdrQ(h));                 // #GDR-000123 opens that dog
   const out = $("#out");
