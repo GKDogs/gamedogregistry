@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-7cqBAcBdGIrzF5jCXEp6egP2hh9aFLF7RTk44Ts9jZo=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-beeiEQPpkwKNZJtlkGJqWU/xklbdsx1Llb6SRlc24rY=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <meta name="description" content="Members of the Game Keepers registry: full pedigrees, breeding analysis, stud book, store front and your own dogs.">
@@ -2890,7 +2890,20 @@ const Cache = (() => {
 let rowMap = new Map(), syncedAt = null;
 const toDog = a => ({id: a[0], name: a[1] || a[0], regName: a[2] || a[1] || a[0], reg: "", sex: a[3] || "", sire: a[4] || null, dam: a[5] || null, status: a[6], note: undefined, source: undefined, program: !!a[7], photo: a[8] || null, by: a[9] || null, pf: a[10] || null, gdr: +a[11] || 0});
 const objToRow = r => [r.id, r.name, r.reg_name, r.sex, r.sire_id, r.dam_id, r.status, r.program, r.photo_path, r.created_by, r.photo_focus || null, r.gdr_no || null];
-function forgetRegistry(){ OWN = null; myClaims = []; allClaims = null; claimForm = null; CPH = {}; if ($("#tabClaims")) $("#tabClaims").hidden = true; if ($("#tabActivity")) $("#tabActivity").hidden = true; if ($("#tabPilots")) $("#tabPilots").hidden = true; PIL = null; fbBtn(true); ACT = null; saved = null; studs = null; studForm = null; items = null; storeForm = null; SPH = {}; if ($("#tabStud")) $("#tabStud").hidden = true; if ($("#tabStore")) $("#tabStore").hidden = true; loaded = false; loading = null; dogs = new Map(); rowMap = new Map(); syncedAt = null; PH = {}; noteReq.clear(); }
+// Sign-out clears every view a member saw, so the next sign-in in this tab (theirs or someone else's) never shows the
+// last screen while the registry reloads (Dec 14 2026 fix: an old dog record showed for about a second after signing in).
+function wipeViews(){
+  for (const v of ["#viewHome", "#viewReg", "#viewPair", "#viewStud", "#viewStore", "#viewClaims", "#viewActivity", "#viewPilots", "#viewBoard", "#viewAcct"]){ const e = $(v); if (e) e.hidden = true; }
+  for (const v of ["#viewHome", "#viewStud", "#viewStore", "#viewClaims", "#viewActivity", "#viewPilots", "#viewBoard", "#viewAcct", "#list", "#pairOut", "#saved", "#recent", "#pSireInfo", "#pDamInfo", "#dlAll", "#dlM", "#dlF", "#dlMine"]){ const e = $(v); if (e) e.innerHTML = ""; }
+  for (const v of ["#saved", "#recent"]){ const e = $(v); if (e) e.hidden = true; }
+  const det = $("#detail"); if (det) det.innerHTML = '<div class="empty"><b>Loading the registry…</b><span>Fetching every dog on record. This takes a few seconds the first time.</span></div>';
+  for (const v of ["#pSire", "#pDam", "#q"]){ const e = $(v); if (e) e.value = ""; }
+  for (const v of ["#sDogs", "#sReg", "#sChk"]){ const e = $(v); if (e) e.textContent = "–"; }
+  document.querySelectorAll("[data-f]").forEach(b => { if (b.matches("button.chip")) b.setAttribute("aria-pressed", b.dataset.f === "all"); });
+  document.querySelectorAll(".tabs .tab").forEach(b => b.setAttribute("aria-selected", b.id === "tabHome"));
+  sel = null; editing = false; filt = "all"; pairPrefilled = false; dlVer = -1;
+}
+function forgetRegistry(){ wipeViews(); OWN = null; myClaims = []; allClaims = null; claimForm = null; CPH = {}; if ($("#tabClaims")) $("#tabClaims").hidden = true; if ($("#tabActivity")) $("#tabActivity").hidden = true; if ($("#tabPilots")) $("#tabPilots").hidden = true; PIL = null; fbBtn(true); ACT = null; saved = null; studs = null; studForm = null; items = null; storeForm = null; SPH = {}; if ($("#tabStud")) $("#tabStud").hidden = true; if ($("#tabStore")) $("#tabStore").hidden = true; loaded = false; loading = null; dogs = new Map(); rowMap = new Map(); syncedAt = null; PH = {}; noteReq.clear(); }
 const cacheKey = () => "registry:" + uid();
 function saveCache(){ if (!regTok) regTok = Math.random().toString(36).slice(2); Cache.set(cacheKey(), {v: CACHE_V, at: syncedAt, tok: regTok, rows: [...rowMap.values()]}); }
 // Each dog's COI, saved beside the registry copy so a return visit doesn't recompute it. Ignored if the copy has changed since.
