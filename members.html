@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-Z2rTYjqekKaMZNoGC59pvLQeHD3+afd91PCWXSx9VZ8=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-AQy37k4IuyWyj0jqKIu4FUvWfP6ruUfvfuFz9X2XoHY=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <meta name="description" content="Members of the Game Keepers registry: full pedigrees, breeding analysis, stud book, store front and your own dogs.">
@@ -196,6 +196,15 @@ table.pct td:first-child{max-width:260px}
 .splist .go span{font-size:12px;color:var(--ink2)}
 .splist .x{border:0;background:none;color:var(--ink2);font-size:18px;line-height:1;padding:6px 8px;cursor:pointer;border-radius:6px}
 .splist .x:hover{background:var(--rule)}
+.pchip{display:inline-block;border:1px solid var(--rule);border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.pchip.on{border-color:var(--accent);color:var(--accent)}
+.splist .go b{white-space:normal;overflow-wrap:anywhere}.msg.okm{color:var(--ink2)}
+.splist .pb{font-size:12.5px;min-height:36px;padding:4px 10px}
+.planform{border:1px solid var(--rule);border-radius:12px;padding:14px;margin-top:10px;display:grid;gap:10px;max-width:640px}
+.planform h4{margin:0;font-size:16px}.planform label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.planform .recact,.plansec .act{display:flex;flex-wrap:wrap;gap:8px}
+.plansec{margin-top:26px;display:grid;gap:12px}.plansec h3{margin:0}
+.sc .plannm{font-weight:700;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .pubact a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .pubmsg{display:grid;gap:4px;font-size:13px;margin-bottom:8px;max-width:80ch}
 .head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px 20px;align-items:start}
@@ -957,7 +966,7 @@ const isAncestor = (anc, id) => ancestors(id).has(anc);
 
 /* ---------- Night yard display helpers ---------- */
 // Landing-page figures for visitors, who can't read the registry itself. Update with each import.
-const REG_FIGS = {dogs: 16776, cert: 3494, asOf: "Dec 17, 2026"};   // kept current by tools\build_public.py
+const REG_FIGS = {dogs: 16798, cert: 3494, asOf: "Dec 25, 2026"};   // kept current by tools\build_public.py
 // Yearly price as shown on the join page, e.g. "$60". Leave empty to show no figure.
 const PRICE_TEXT = "$25";
 function gauge(x, label){
@@ -1368,7 +1377,7 @@ function renderPair(){
   <section ${pairView === "ped" ? "" : "hidden"}>
     <div class="pubbar"><h3>${esc(nm(s))} × ${esc(nm(d))} litter</h3>
       <div class="pubact">${saveBtnHTML(s, d)}<button class="btn" id="pubBtn" data-url="${esc(PUBLIC_URL + "#" + s + "~" + d)}">Copy public link</button><a class="btn" href="${esc(PUBLIC_URL + "#" + s + "~" + d)}" target="_blank" rel="noopener">Open public view</a></div></div>
-    <div class="pubmsg" id="pubMsg" role="status" hidden></div><div class="msg" id="spMsg" role="status"></div>
+    <div class="pubmsg" id="pubMsg" role="status" hidden></div><div class="msg" id="spMsg" role="status"></div>${planFormHTML(s, d)}
     ${repsP}${ped}
     <p class="hint" style="margin-top:6px">${repeats.length ? "Repeated in four generations: " + repeats.map(([a, n]) => `<a class="lnk" data-id="${esc(a)}">${esc(nm(a))}</a> ×${n}`).join(", ") + ". Coloured names repeat." : "No dog repeats within four generations."} Tap any dog to open its record.</p>
     <div style="margin-top:16px"><h3 class="sm3">Most blood in the pups</h3><p class="hint" style="margin-bottom:10px">Ancestors past the sire and dam (who give 50% each); each grandparent gives 25%.</p>${bloodBars(bl.slice(0, 5))}</div>
@@ -1484,7 +1493,7 @@ function renderStud(){
   const total = studs.filter(s => s.status === "active").length;
   box.innerHTML = `
   <div class="ptitle"><div><h2>Stud book</h2><p>Males that members have available at stud, listed by their owners. Pick your female to see the litter COI with each one; the lowest come first.</p></div>
-    <button class="btn pri" type="button" id="studNew">List a stud</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="studNew">List a stud</button>${plans === null ? "" : `<button class="btn" type="button" data-planjump="1">Planned pairings${plansErr ? "" : " (" + plans.filter(p => dogs.has(p.sire_id) && dogs.has(p.dam_id)).length + ")"}</button>`}</div></div>
   ${studForm ? studFormHTML() : ""}
   <div class="bar2">
     <label>Your female<input class="field" id="studFem" list="dlF" autocomplete="off" placeholder="Pick a female to compare" value="${esc(studFemale)}"></label>
@@ -1495,7 +1504,7 @@ function renderStud(){
   </div>
   ${fem ? `<p class="hint" style="margin:0">Litter COI with ${esc(full(fem))} (her own COI ${pct(F(fem))}). Green under 6.25%, yellow under 12.5%, amber under 25%, red 25% and over.</p>` : ""}
   ${list.length ? `<div class="studs">${list.map(s => studCard(s, fem)).join("")}</div>` : `<div class="emptybox"><b>${total ? "No studs match that search" : "No studs listed yet"}</b>${total ? "Try another name or region." : "Be the first: list a male you have available at stud."}</div>`}
-  <p class="hint">Avg COI of his litters is the average COI of his pups on record (the number of different dams is in parentheses). "5-gen pedigree on record" is how many of the 62 places in his five-generation pedigree are filled; where a pedigree is thinner, the true COI may be higher.</p>`;
+  <p class="hint">Avg COI of his litters is the average COI of his pups on record (the number of different dams is in parentheses). "5-gen pedigree on record" is how many of the 62 places in his five-generation pedigree are filled; where a pedigree is thinner, the true COI may be higher.</p>${plansHTML()}`;
   studFocus = null;
 }
 async function saveStud(e){
@@ -2276,10 +2285,10 @@ function renderHome(){
   <div class="hrowx">
     <section class="hcard"><div class="hh"><h3>Recently viewed</h3><a href="#reg">Registry</a></div>
       ${rec.length ? rec.map(dr).join("") : `<div class="emptybox"><b>Nothing yet</b>Dogs you open show up here.</div>`}</section>
-    <section class="hcard n"><div class="hh"><h3>Saved pairings</h3><a href="#pair">Pairing desk</a></div>
-      ${saved === null ? `<p class="hint">Saved pairings aren't switched on yet.</p>` : sp.length ? sp.map(q => { let c = 0; try { c = kin(q.sire_id, q.dam_id); } catch {}
-        return `<button type="button" class="spc" data-spgo="${esc(q.id)}"><b>${esc(nm(q.sire_id))} × ${esc(nm(q.dam_id))}</b><span class="cbar"><span class="bar"><i style="width:${Math.min(100, 250 * c).toFixed(1)}%"></i></span><b>${pct(c)}</b></span><small>Pups' COI · related ${pct(2 * c, 1)}</small></button>`; }).join("") + ((saved || []).length > 3 ? `<a class="hint" href="#pair" style="color:var(--link)">See all ${saved.length}</a>` : "")
-        : `<div class="emptybox">Save a pairing from the pairing desk and it shows up here.</div>`}</section>
+    <section class="hcard n"><div class="hh"><h3>Your planned pairings</h3><a href="#pair">Pairing desk</a></div>
+      ${saved === null && savedErr ? `<p class="hint">They couldn't be loaded. Nothing has been lost. <button class="btn" type="button" data-plretry="1">Try again</button></p>` : saved === null ? `<p class="hint">Saved pairings aren't switched on yet.</p>` : sp.length ? sp.map(q => { let c = 0; try { c = kin(q.sire_id, q.dam_id); } catch {}
+        return `<button type="button" class="spc" data-spgo="${esc(q.id)}"><b>${esc(nm(q.sire_id))} × ${esc(nm(q.dam_id))}</b><span class="cbar"><span class="bar"><i style="width:${Math.min(100, 250 * c).toFixed(1)}%"></i></span><b>${pct(c)}</b></span><small>${planChip(q)} Pups' COI · related ${pct(2 * c, 1)}</small></button>`; }).join("") + ((saved || []).length > 3 ? `<a class="hint" href="#pair" style="color:var(--link)">See all ${saved.length}</a>` : "")
+        : `<div class="emptybox">Save a pairing from the pairing desk and it shows up here.${plans === null ? "" : " Only you can see it until you publish it."}</div>`}</section>
   </div>
   <div class="hrowx">
     <section class="hcard"><div class="hh"><h3>Your dogs</h3><a id="homeAdd2">Add a dog</a></div>
@@ -2298,6 +2307,8 @@ function renderHome(){
 // Recently viewed is a per-device convenience kept in the browser. Saved pairings live in the
 // saved_pairings table (42_saved_pairings.sql), so they follow the member to any device.
 let saved = null; // null = feature not available (table missing or not loaded)
+// Planned pairings (124_planned_pairings.sql): a saved pairing is private until its member publishes it.
+let plans = null, planForm = null, savedErr = false, plansErr = false; // plans: published by any member; null = publishing isn't switched on yet
 const recentKey = () => "gkr-recent:" + (uid() || "");
 function getRecent(){ try { const a = JSON.parse(localStorage.getItem(recentKey()) || "[]"); return Array.isArray(a) ? a.filter(x => typeof x === "string") : []; } catch { return []; } }
 function pushRecent(id){
@@ -2318,23 +2329,81 @@ function savedFor(s, d){ return saved?.find(p => p.sire_id === s && p.dam_id ===
 function saveBtnHTML(s, d){
   if (saved === null) return "";
   const p = savedFor(s, d);
-  return p ? `<button class="btn" id="unsaveBtn" data-sp="${esc(p.id)}" aria-pressed="true">Saved ✓ · Remove</button>` : `<button class="btn pri" id="savePairBtn">Save pairing</button>`;
+  return p ? (plans === null ? "" : `<button class="btn${p.published_at ? "" : " pri"}" type="button" data-planopen="${esc(p.id)}">${p.published_at ? "Published ✓ · Edit" : "Publish…"}</button>`) + `<button class="btn" id="unsaveBtn" data-sp="${esc(p.id)}" aria-pressed="true">Saved ✓ · Remove</button>` : `<button class="btn pri" id="savePairBtn">Save pairing</button>`;
 }
 function renderSaved(s, d){
   const box = $("#saved"); if (!box) return;
-  if (saved === null){ box.hidden = true; return; }
+  if (saved === null){ box.hidden = !savedErr; if (savedErr) box.innerHTML = `<h3>Your planned pairings</h3><p class="hint">They couldn't be loaded. Nothing has been lost. <button class="btn" type="button" data-plretry="1">Try again</button></p>`; return; }
   const list = saved.filter(p => dogs.has(p.sire_id) && dogs.has(p.dam_id));
   box.hidden = false;
-  if (!list.length){ box.innerHTML = `<h3>Saved pairings</h3><p class="hint">Pairings you save show up here on any device you sign in on.</p>`; return; }
-  box.innerHTML = `<h3>Saved pairings <span class="hint">(${list.length})</span></h3><ul class="splist">${list.map(p => {
+  if (!list.length){ box.innerHTML = `<h3>Your planned pairings</h3><p class="hint">Pairings you save show up here on any device you sign in on. ${plans === null ? "" : "Only you can see them until you publish them."}</p>`; return; }
+  box.innerHTML = `<h3>Your planned pairings <span class="hint">(${list.length})</span></h3>${plans === null ? "" : `<p class="hint">Private pairings are seen only by you. Publish one when you're ready for members to see it.</p>`}<ul class="splist">${list.map(p => {
     let c = ""; try { c = pct(kin(p.sire_id, p.dam_id)); } catch {}
     const cur = p.sire_id === s && p.dam_id === d;
-    return `<li ${cur ? 'aria-current="true"' : ""}><button type="button" class="go" data-spgo="${esc(p.id)}"><b>${esc(nm(p.sire_id))} × ${esc(nm(p.dam_id))}</b><span>Litter COI ${c}${p.note ? " · " + esc(p.note) : ""}</span></button><button type="button" class="x" data-spdel="${esc(p.id)}" aria-label="Remove ${esc(nm(p.sire_id))} × ${esc(nm(p.dam_id))} from saved pairings">×</button></li>`;
+    return `<li ${cur ? 'aria-current="true"' : ""}><button type="button" class="go" data-spgo="${esc(p.id)}"><b>${esc(nm(p.sire_id))} × ${esc(nm(p.dam_id))}</b><span>${planChip(p)} Litter COI ${c}${p.note ? " · " + esc(p.note) : ""}</span></button>${plans === null ? "" : `<button type="button" class="btn pb" data-planopen="${esc(p.id)}" aria-label="${p.published_at ? "Edit" : "Publish"} ${esc(nm(p.sire_id))} × ${esc(nm(p.dam_id))}">${p.published_at ? "Edit" : "Publish"}</button>`}<button type="button" class="x" data-spdel="${esc(p.id)}" aria-label="Remove ${esc(nm(p.sire_id))} × ${esc(nm(p.dam_id))} from saved pairings">×</button></li>`;
   }).join("")}</ul>`;
 }
 async function loadSaved(){
-  const {data, error} = await sb.from("saved_pairings").select("id,sire_id,dam_id,note,created_at").order("created_at", {ascending: false});
-  saved = error ? null : (data || []);
+  let {data, error} = await sb.from("saved_pairings").select("id,sire_id,dam_id,note,created_at,published_at,plan_when,plan_note").order("created_at", {ascending: false});
+  let on = !error;
+  if (error && error.code !== "42703"){ savedErr = true; return; } // a hiccup, not a missing feature: keep what we already know
+  if (error) ({data, error} = await sb.from("saved_pairings").select("id,sire_id,dam_id,note,created_at").order("created_at", {ascending: false})); // before file 124 is run
+  if (error && error.code !== "42P01" && error.code !== "PGRST205"){ savedErr = true; return; }
+  savedErr = false; saved = error ? null : (data || []);
+  if (on) await loadPlans(); else plans = null;
+}
+async function loadPlans(){
+  const {data, error} = await sb.rpc("planned_pairings");
+  plansErr = !!error; if (error){ plans = plans || []; return; }
+  plans = data || [];
+  if (plans?.length) { try { await loadNames(plans.map(p => p.user_id)); } catch {} }
+}
+const mayPublish = (s, d) => isAdmin() || ownsDog(s) || ownsDog(d);
+const planChip = p => plans === null ? "" : p.published_at ? `<span class="pchip on">Published</span>` : `<span class="pchip">Private</span>`;
+function planFormHTML(s, d){
+  const p = plans !== null && planForm ? savedFor(s, d) : null; if (!p || planForm !== p.id) return "";
+  if (!mayPublish(s, d) && !p.published_at) return `<div class="planform"><h4>Publish this pairing</h4><p class="hint" style="margin:0">To publish, you need to own the sire or the dam. Open that dog's record and use "I own this dog"; once a moderator approves the claim, you can publish. Until then the pairing stays private and only you can see it.</p><div class="recact"><button class="btn" type="button" data-plcancel="1">Close</button></div></div>`;
+  return `<form class="planform" id="planFormEl" data-id="${esc(p.id)}" novalidate><h4>${p.published_at ? "Edit your published pairing" : "Publish this pairing"}</h4>
+    <p class="hint" style="margin:0">${p.published_at ? "Members can see this pairing in the Stud book." + (mayPublish(s, d) ? "" : " You no longer own the sire or the dam, so you can only make it private.") : "Members will see the sire, the dam, the litter COI, what you write here and your display name. You can make it private again at any time."}</p>
+    ${mayPublish(s, d) ? `<label>Expected (optional)<input class="field" id="plWhen" maxlength="60" autocomplete="off" placeholder="e.g. Spring 2027" value="${esc(p.plan_when || "")}"></label>
+    <label>Note for members (optional)<textarea class="field" id="plNote" rows="3" maxlength="500" placeholder="What you're breeding for, or how to reserve a pup">${esc(p.plan_note || "")}</textarea></label>
+    <p class="hint" style="margin:0">No phone numbers, email addresses or fight records. Members reach you through the board.</p>` : ""}
+    <div class="recact">${mayPublish(s, d) ? `<button class="btn pri" type="submit">${p.published_at ? "Save changes" : "Publish to members"}</button>` : ""}${p.published_at ? `<button class="btn" type="button" data-plpriv="${esc(p.id)}">Make private</button>` : ""}<button class="btn" type="button" data-plcancel="1">Cancel</button></div>
+    <div class="msg" id="plMsg" role="status"></div></form>`;
+}
+async function publishPlan(e){
+  e.preventDefault(); const f = e.target, id = f.dataset.id, btn = f.querySelector('[type="submit"]'), m = $("#plMsg"); btn.disabled = true;
+  const {data, error} = await sb.rpc("publish_pairing", {p_id: id, p_when: $("#plWhen").value, p_note: $("#plNote").value});
+  if (error){ btn.disabled = false; m.textContent = error.code === "P0001" ? error.message + "." : "Couldn't publish it. Try again in a moment."; return; }
+  const was = saved.find(x => x.id === id)?.published_at;
+  Object.assign(saved.find(x => x.id === id) || {}, data); planForm = null; await loadPlans(); renderPair();
+  const o = $("#spMsg"); if (o) o.classList.add("okm"); if (o) o.innerHTML = was ? "Changes saved." : `Published. Members can see it in the <a class="lnk" href="#stud">Stud book</a>.`;
+}
+async function makePrivate(btn){
+  const id = btn.dataset.plpriv; btn.disabled = true;
+  const {data, error} = await sb.rpc("unpublish_pairing", {p_id: id});
+  if (error || !data){ btn.disabled = false; btn.textContent = "Couldn't change it. Try again"; return; }
+  const p = saved?.find(x => x.id === id); if (p) p.published_at = null;
+  plans = (plans || []).filter(x => x.id !== id); planForm = null;
+  if (!$("#viewStud").hidden) renderStud(); else { renderPair(); const o = $("#spMsg"); if (o){ o.classList.add("okm"); o.textContent = "It's private again. Only you can see it."; } }
+}
+function planCard(p){
+  const mine = p.user_id === uid(); let c = null; try { c = kin(p.sire_id, p.dam_id); } catch {}
+  return `<article class="sc${mine ? " mine" : ""}" data-plan="${esc(p.id)}">
+    <div class="plannm"><a data-id="${esc(p.sire_id)}">${esc(full(p.sire_id))}</a> × <a data-id="${esc(p.dam_id)}">${esc(full(p.dam_id))}</a></div>
+    <div class="terms"><span class="pchip on">Planned</span>${p.plan_when ? `<span>${esc(p.plan_when)}</span>` : ""}</div>
+    ${c === null ? "" : `<div class="match c${coiBand(c)}"><small>Litter COI</small><div class="ln"><div class="bar"><i style="width:${Math.min(100, 250 * c).toFixed(1)}%"></i></div><b>${pct(c)}</b></div><small>${coiWord(c)} · sire and dam related ${pct(2 * c, 1)}</small></div>`}
+    ${p.plan_note ? `<p class="note">${esc(p.plan_note)}</p>` : ""}
+    <div class="by">Published by ${esc(names.get(p.user_id)?.display_name || "a member")}${mine ? " (you)" : ""} · ${new Date(p.published_at).toLocaleDateString(undefined, {dateStyle: "medium"})}</div>
+    <div class="act"><a class="btn${mine ? "" : " pri"}" href="#pair/${encodeURIComponent(p.sire_id)}~${encodeURIComponent(p.dam_id)}">Open pairing</a>${mine ? `<button class="btn" type="button" data-planopen="${esc(p.id)}">Edit</button><button class="btn" type="button" data-plpriv="${esc(p.id)}">Make private</button>` : `<a class="btn" href="#askplan/${esc(p.id)}">Ask about it</a>${isStaff() ? `<button class="btn danger" type="button" data-plpriv="${esc(p.id)}">Take down</button>` : ""}`}</div>
+  </article>`;
+}
+function plansHTML(){
+  if (plans === null) return "";
+  const list = plans.filter(p => dogs.has(p.sire_id) && dogs.has(p.dam_id));
+  return `<section class="plansec" id="plansSec"><div class="ptitle"><div><h3>Planned pairings</h3><p>Breedings members plan to do, published by the owner of the sire or the dam.</p></div><a class="btn" href="#pair">Plan a pairing</a></div>
+  ${plansErr ? `<p class="hint">The latest planned pairings couldn't be loaded. <button class="btn" type="button" data-plretry="1">Try again</button></p>` : ""}
+  ${list.length ? `<div class="studs">${list.map(planCard).join("")}</div>` : plansErr ? "" : `<div class="emptybox"><b>No planned pairings published yet</b>Save one from the pairing desk, then publish it when you're ready. Until then only you can see it.</div>`}</section>`;
 }
 async function savePairing(btn){
   const s = findByName($("#pSire").value), d = findByName($("#pDam").value), m = $("#spMsg");
@@ -2348,11 +2417,15 @@ async function savePairing(btn){
     return;
   }
   saved.unshift(data); renderPair();
+  if (plans !== null && $("#spMsg")){ $("#spMsg").classList.add("okm"); $("#spMsg").textContent = "Saved. Only you can see it until you publish it."; }
 }
+let rmArm = null;
 async function removePairing(id){
+  if (saved?.find(p => p.id === id)?.published_at && rmArm !== id){ rmArm = id; setTimeout(() => { if (rmArm === id) rmArm = null; }, 5000); const m = $("#spMsg"); if (m) m.textContent = "That pairing is published. Tap Remove again to delete it for everyone."; return; }
+  rmArm = null;
   const {error} = await sb.from("saved_pairings").delete().eq("id", id);
   if (error){ const m = $("#spMsg"); if (m) m.textContent = "Couldn't remove it. Try again in a moment."; return; }
-  saved = saved.filter(p => p.id !== id); renderPair();
+  saved = saved.filter(p => p.id !== id); if (plans) plans = plans.filter(p => p.id !== id); renderPair();
 }
 
 /* ---------- pedigree analysis ---------- */
@@ -2903,7 +2976,7 @@ function wipeViews(){
   document.querySelectorAll(".tabs .tab").forEach(b => b.setAttribute("aria-selected", b.id === "tabHome"));
   sel = null; editing = false; filt = "all"; pairPrefilled = false; dlVer = -1;
 }
-function forgetRegistry(){ wipeViews(); OWN = null; myClaims = []; allClaims = null; claimForm = null; CPH = {}; if ($("#tabClaims")) $("#tabClaims").hidden = true; if ($("#tabActivity")) $("#tabActivity").hidden = true; if ($("#tabPilots")) $("#tabPilots").hidden = true; PIL = null; fbBtn(true); ACT = null; saved = null; studs = null; studForm = null; items = null; storeForm = null; SPH = {}; if ($("#tabStud")) $("#tabStud").hidden = true; if ($("#tabStore")) $("#tabStore").hidden = true; loaded = false; loading = null; dogs = new Map(); rowMap = new Map(); syncedAt = null; PH = {}; noteReq.clear(); }
+function forgetRegistry(){ wipeViews(); plans = null; planForm = null; savedErr = plansErr = false; OWN = null; myClaims = []; allClaims = null; claimForm = null; CPH = {}; if ($("#tabClaims")) $("#tabClaims").hidden = true; if ($("#tabActivity")) $("#tabActivity").hidden = true; if ($("#tabPilots")) $("#tabPilots").hidden = true; PIL = null; fbBtn(true); ACT = null; saved = null; studs = null; studForm = null; items = null; storeForm = null; SPH = {}; if ($("#tabStud")) $("#tabStud").hidden = true; if ($("#tabStore")) $("#tabStore").hidden = true; loaded = false; loading = null; dogs = new Map(); rowMap = new Map(); syncedAt = null; PH = {}; noteReq.clear(); }
 const cacheKey = () => "registry:" + uid();
 function saveCache(){ if (!regTok) regTok = Math.random().toString(36).slice(2); Cache.set(cacheKey(), {v: CACHE_V, at: syncedAt, tok: regTok, rows: [...rowMap.values()]}); }
 // Each dog's COI, saved beside the registry copy so a return visit doesn't recompute it. Ignored if the copy has changed since.
@@ -2958,7 +3031,7 @@ async function loadExtras(){
     for (const r of data || []){ const d = dogs.get(r.dog_id); if (d) d.regs = r.registries.split("; ").filter(Boolean); }
   }).catch(() => {}));
   jobs.push(signPhotos());
-  jobs.push(loadSaved().catch(() => { saved = null; }));
+  jobs.push(loadSaved().catch(() => { savedErr = true; }));
   jobs.push(loadStuds().catch(() => { studs = null; }));
   jobs.push(loadStore().catch(() => { items = null; }));
   jobs.push(loadClaims().catch(() => { OWN = null; }));
@@ -3132,6 +3205,7 @@ document.addEventListener("click", e => {
   else if (e.target.id === "fbClose") $("#fbBox")?.remove();
 });
 document.addEventListener("submit", e => { if (e.target.id === "fbForm") fbSend(e); });
+document.addEventListener("submit", e => { if (e.target.id === "planFormEl") publishPlan(e); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#fbBox")){ $("#fbBox").remove(); $("#fbOpen")?.focus(); } });
 
 async function loadPilots(){
@@ -3265,7 +3339,7 @@ function afterDetail(){
 function open(id){ editing = false; sel = id; go(id); showTab("reg"); renderList(); renderDetail(); afterDetail(); $("#detail").scrollIntoView({block: "nearest"}); }
 // ---- activity log (super admin; 71_activity_log.sql) ----
 let ACT = null;   // {rows, kind, dog, done, busy, err}
-const ACT_KINDS = [["", "Everything"], ["dogs", "Dogs"], ["dog_private", "Private dog details"], ["dog_owners", "Owners"], ["dog_claims", "Claims"], ["stud_listings", "Stud book"], ["store_listings", "Store front"], ["profiles", "Members"], ["threads", "Board threads"], ["posts", "Board posts"]];
+const ACT_KINDS = [["", "Everything"], ["dogs", "Dogs"], ["dog_private", "Private dog details"], ["dog_owners", "Owners"], ["dog_claims", "Claims"], ["stud_listings", "Stud book"], ["saved_pairings", "Planned pairings"], ["store_listings", "Store front"], ["profiles", "Members"], ["threads", "Board threads"], ["posts", "Board posts"]];
 const ACT_FIELD = {pilot_since: "pilot access", reg_name: "registered name", name: "short name", sire_id: "sire", dam_id: "dam", photo_path: "photo", photo_focus: "photo framing", reg_no: "registration number", full_note: "private note", full_source: "private source", cert_registry: "certifying registry", reg_conflicts: "certificate conflicts", subscription_status: "membership", current_period_end: "paid until", display_name: "name", stripe_customer_id: "Stripe customer", decision_note: "decision note", decided_by: "decided by", decided_role: "decided as", decided_at: "decided", user_id: "member", approved_by: "approved by", claim_id: "claim", dog_id: "dog", body: "words", author_id: "author", thread_id: "thread", proofs: "proof photos", photos: "photos"};
 const ACT_SKIP = new Set(["id", "created_by", "decided_by", "decided_at", "decided_role", "approved_by", "claim_id", "thread_id", "author_id", "photo_focus", "proofs", "photos", "program", "source"]);
 const actWho = x => x.actor_name ? esc(x.actor_name) + (x.actor_role === "super_admin" ? " (super admin)" : x.actor_role === "moderator" ? " (moderator)" : "")
@@ -3293,6 +3367,7 @@ function actLine(x){
       if (st === "withdrawn") return `withdrew a claim on ${dog}`;
       return `${v} ${subj}'s claim on ${dog}`; }
     case "stud_listings": return `${v} the stud listing for ${dog || "a dog"}`;
+    case "saved_pairings": return x.action === "delete" ? "deleted a published planned pairing" : Array.isArray(c.published_at) && c.published_at[1] ? "published a planned pairing" : "made a planned pairing private";
     case "store_listings": return `${v} the store listing ${esc((Array.isArray(c.title) ? c.title[1] : c.title) || "")}`.trim();
     case "profiles": {
       if (x.action === "add") return `joined: new account ${subj}`;
@@ -3397,6 +3472,9 @@ function route(){
   if (a === "activity"){ if (!isAdmin()) return showTab("home"); return showTab("activity"); }
   if (a === "pilots"){ if (!isAdmin()) return showTab("home"); return showTab("pilots"); }
   if (a === "ask"){ const x = items?.find(y => y.id === arg); showTab("board"); return viewNewThread(x ? (x.dog_id || x.sire_id || x.dam_id || "") : "", x ? "For sale: " + x.title : ""); }
+  if (a === "askplan"){ const x = plans?.find(y => y.id === arg); showTab("board"); if (!x) return viewNewThread("");
+    const by = names.get(x.user_id)?.display_name || "a member"; viewNewThread(x.sire_id, "Planned pairing by " + by + ": " + nm(x.sire_id) + " × " + nm(x.dam_id));
+    $("#nt")?.insertAdjacentHTML("afterbegin", `<p class="hint" id="ntPlan" style="margin:0">Your question for ${esc(by)} goes on the members' board, where every member can read it.</p>`); return; }
   if (a === "thread"){ showTab("board"); return viewThread(arg); }
   if (a === "new"){ showTab("board"); return viewNewThread(arg); }
   if (a === "account"){ showTab("acct"); return viewAccount(); }
@@ -3467,6 +3545,12 @@ document.addEventListener("click", e => {
   else if (e.target.id === "delBtn") del(e.target);
   else if (e.target.id === "savePairBtn") savePairing(e.target);
   else if (e.target.id === "unsaveBtn") removePairing(e.target.dataset.sp);
+  else if (e.target.closest("[data-plretry]")){ e.target.disabled = true; loadSaved().catch(() => { savedErr = true; }).then(() => { if (!$("#viewStud").hidden) renderStud(); else if (!$("#viewPair").hidden) renderPair(); else renderHome(); }); }
+  else if (e.target.closest("[data-planjump]")) $("#plansSec")?.scrollIntoView({block: "start"});
+  else if (e.target.closest("[data-plcancel]")){ planForm = null; renderPair(); }
+  else if (e.target.closest("[data-plpriv]")) makePrivate(e.target.closest("[data-plpriv]"));
+  else if (e.target.closest("[data-planopen]")){ const p = saved?.find(x => x.id === e.target.closest("[data-planopen]").dataset.planopen);
+    if (p){ planForm = p.id; $("#pSire").value = full(p.sire_id); $("#pDam").value = full(p.dam_id); pairPrefilled = true; pairView = "ped"; if ($("#viewPair").hidden){ go("pair"); showTab("pair"); } renderPair(); const f = $(".planform"); if (f){ f.scrollIntoView({block: "center"}); $("#plWhen")?.focus({preventScroll: true}); } } }
   else if (e.target.closest("[data-spdel]")) removePairing(e.target.closest("[data-spdel]").dataset.spdel);
   else if (e.target.closest("[data-spgo]")){ const p = saved?.find(x => x.id === e.target.closest("[data-spgo]").dataset.spgo); if (p){ $("#pSire").value = full(p.sire_id); $("#pDam").value = full(p.dam_id); pairView = "ped"; if ($("#viewPair").hidden){ go("pair"); showTab("pair"); } renderPair(); $("#pairOut").scrollIntoView({block: "nearest"}); } }
   else if (e.target.id === "pairBtn"){ const d = dogs.get(sel); $(d.sex === "F" ? "#pDam" : "#pSire").value = full(d.id); go("pair"); showTab("pair"); window.scrollTo(0, 0); }
