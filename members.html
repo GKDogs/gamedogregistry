@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-Id0HQxhXpDpnarnR2dZjAP81XKfy8u1/uv7AtLG925Q=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-1qjEF9k3ooSSYxeLj6mpdg2/Z7g33R+vPUiGiQvGWpQ=' 'sha256-IgEcn5bjXN0+aTkcGvf0gStpPJtfce6PHH+IpZNnMcM=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-nQVHNu0WE5DJLwIZORXJhYY7748R28jB2YKYSUaYlsM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ordsrwpmccpxxbnbxfcj.supabase.co; connect-src 'self' https://ordsrwpmccpxxbnbxfcj.supabase.co https://storage.googleapis.com/tfjs-models/"><!-- csp:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <meta name="description" content="Members of the Game Keepers registry: full pedigrees, breeding analysis, stud book, store front and your own dogs.">
@@ -1148,7 +1148,7 @@ function renderDetail(){
         <div class="recact"><button class="btn pri" id="pairBtn">Use in pairing</button><a class="btn" href="#new/${encodeURIComponent(d.id)}">Discuss</a>
           <button class="btn" id="shareBtn" data-url="${esc(PUBLIC_URL + "#" + d.id)}">Share public link</button><a class="btn" href="${esc(PUBLIC_URL + "#" + d.id)}" target="_blank" rel="noopener">Open public view</a>
           ${studs !== null && d.sex === "M" && !studOf(d.id) && mayStud(d.id) ? `<button class="btn" id="studListBtn">List at stud</button>` : ""}
-          ${canEdit(d) ? `<button class="btn" id="editBtn">Edit this dog</button>` : ""}${canDelete(d) ? `<button class="btn danger" id="delBtn">Delete this dog</button>` : ""}</div>
+          ${canEdit(d) ? `<button class="btn" id="editBtn">Edit this dog</button>` : ""}${canDelete(d) ? `<button class="btn danger" id="delBtn" data-dog="${esc(d.id)}">Delete this dog</button>` : ""}</div>
         ${studOf(d.id) ? `<div class="studnote">At stud${studOf(d.id).fee ? " · " + esc(studOf(d.id).fee) : ""}${studOf(d.id).region ? " · " + esc(studOf(d.id).region) : ""} · listed by ${esc(names.get(studOf(d.id).user_id)?.display_name || "a member")}. <a href="#stud/${encodeURIComponent(d.id)}">See him in the stud book</a></div>` : ""}
         ${ownLine(d)}
         <div class="msg" id="fMsg" role="status"></div>
@@ -1285,22 +1285,36 @@ async function save(ev){
   }).catch(() => {});
   if (wErr){ const m = $("#detail .meta"); if (m) m.insertAdjacentHTML("afterend", `<p class="hint" role="status">The dog was added, but the birth date wasn't saved: ${esc(wErr)}</p>`); }
 }
-let delArmed = false;
+let delArm = null, delBusy = false;   // delArm: the one dog, account and button a first tap was made on, and until when
+function delDisarm(){
+  const a = delArm; delArm = null; if (!a) return; clearTimeout(a.t);
+  if (a.btn.isConnected){ a.btn.classList.remove("arm"); a.btn.textContent = "Delete this dog"; const m = $("#fMsg"); if (m && m.textContent === a.msg) m.textContent = ""; }
+}
+window.addEventListener("hashchange", delDisarm); window.addEventListener("popstate", delDisarm);
 async function del(btn){
-  if (!delArmed){
-    delArmed = true; btn.classList.add("arm"); btn.textContent = "Tap again to delete";
-    const d = dogs.get(sel), kids = offspring(sel).length;
-    if (isAdmin() && d) $("#fMsg").textContent = [d.status === "cert" ? "This is a pedigree-confirmed seed dog." : "", d.by && d.by !== uid() ? "Another member added this dog." : "", ownerOf(d.id) && ownerOf(d.id).user_id !== uid() ? "It has an approved owner." : "",
-      kids ? `${kids} ${kids === 1 ? "dog lists" : "dogs list"} it as a parent; ${kids === 1 ? "that dog keeps its record" : "they keep their records"} with this parent left blank.` : "", "You can undo right after deleting."].filter(Boolean).join(" ");
-    setTimeout(() => { delArmed = false; if (btn.isConnected){ btn.classList.remove("arm"); btn.textContent = "Delete this dog"; if ($("#fMsg")) $("#fMsg").textContent = ""; } }, 6000); return;
+  const id = btn.dataset.dog, me = uid(), a = delArm;
+  if (delBusy || !id || id !== sel || !dogs.has(id)) return delDisarm();
+  if (!a || a.id !== id || a.me !== me || a.btn !== btn || Date.now() >= a.until){
+    delDisarm(); btn.classList.add("arm"); btn.textContent = "Tap again to delete";
+    const d = dogs.get(id), kids = offspring(id).length;
+    const msg = isAdmin() ? [d.status === "cert" ? "This is a pedigree-confirmed seed dog." : "", d.by && d.by !== uid() ? "Another member added this dog." : "", ownerOf(d.id) && ownerOf(d.id).user_id !== uid() ? "It has an approved owner." : "",
+      kids ? `${kids} ${kids === 1 ? "dog lists" : "dogs list"} it as a parent; ${kids === 1 ? "that dog keeps its record" : "they keep their records"} with this parent left blank.` : "", "You can undo right after deleting."].filter(Boolean).join(" ") : "";
+    if (msg && $("#fMsg")) $("#fMsg").textContent = msg;
+    const n = delArm = {id, me, btn, msg, until: Date.now() + 6000};
+    n.t = setTimeout(() => { if (delArm === n) delDisarm(); }, 6000); return;
   }
-  delArmed = false;
-  const id = sel, {error} = await sb.rpc("delete_member_dog", {p_id: id});
-  if (error){ $("#fMsg").textContent = friendly(error); return; }
-  const copy = {...dogs.get(id)}, sireOf = [], damOf = [];
+  delDisarm(); delBusy = true; btn.disabled = true; btn.textContent = "Deleting…";
+  let error; try { ({error} = await sb.rpc("delete_member_dog", {p_id: id})); } catch (x){ error = x; } finally { delBusy = false; }
+  if (me !== uid()) return;   // signed out or another account since
+  if (error){ if (btn.isConnected){ btn.disabled = false; btn.textContent = "Delete this dog"; } if (sel === id && $("#fMsg")) $("#fMsg").textContent = friendly(error); return; }
+  const copy = {...dogs.get(id), id}, sireOf = [], damOf = [];
   dogs.delete(id); for (const x of dogs.values()){ if (x.sire === id){ x.sire = null; sireOf.push(x.id); } if (x.dam === id){ x.dam = null; damOf.push(x.id); } }
   dataChanged();
-  sel = null; try { history.replaceState(null, "", location.pathname + location.search); } catch {} renderAll();
+  if (sel === id){   // still on this dog: take it off the screen. Anyone who has moved on stays where they are
+    sel = null; if (editing === "edit") editing = false;
+    try { if (decodeURIComponent(location.hash.slice(1)) === id) history.replaceState(null, "", location.pathname + location.search); } catch {}
+  }
+  if (editing){ renderStats(); renderList(); } else renderAll();   // a form being filled in is left alone
   if (isAdmin()) showUndo(copy, sireOf, damOf);
 }
 // Super admin: undo a delete (restore_deleted_dog puts back the record, private details, owner and offspring links).
